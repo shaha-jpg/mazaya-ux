@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تسجيل الدخول</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:#16231F}
+*{box-sizing:border-box}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;background:#0E5A4A;color:#fff;font:600 16px 'IBM Plex Sans Arabic',sans-serif;border:0;text-decoration:none;cursor:pointer}
+.b:hover{background:#0A4639}
+a{color:#0E5A4A}a:hover{color:#0A4639}
+input{font:500 16px 'IBM Plex Sans Arabic',sans-serif;color:#16231F}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #7FB8A9;outline-offset:2px}
+</style>
+</helmet>
+<div dir="rtl" style="display:flex;flex-wrap:wrap;min-height:860px;background:#F3F6F4">
+  <section style="flex:1 1 420px;background:#0B3D33;color:#fff;padding:56px 56px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:44px;height:44px;border-radius:12px;background:#E2F0EB;color:#0B3D33;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px">م</span>
+        <span style="font-size:28px;font-weight:700">مزايا</span>
+        <span style="font-size:12px;background:#1B5C4D;color:#D7EDE6;padding:4px 10px;border-radius:99px">اسم مؤقت</span>
+      </div>
+      <h1 style="margin:0;font-size:38px;line-height:1.35;font-weight:700;max-width:460px">ميزانيتك الشهرية، وأنت تختار ما يناسبك</h1>
+      <p style="margin:0;font-size:17px;line-height:1.8;color:#CFE6DF;max-width:460px">مزايا من جهة عملك في مكان واحد: أندية، وجبات، ترفيه، تدريب، وعناية، تشترك فيها وتوزّع ميزانيتك بوضوح وبموافقتك.</p>
+      <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:16px">
+        <li style="display:flex;gap:10px;align-items:center"><span style="width:8px;height:8px;border-radius:99px;background:#E7B95A"></span>تعرف السعر وتاريخ التجديد قبل أي اشتراك</li>
+        <li style="display:flex;gap:10px;align-items:center"><span style="width:8px;height:8px;border-radius:99px;background:#E7B95A"></span>إلغاء الاشتراك بضغطة واحدة من صفحة اشتراكاتي</li>
+        <li style="display:flex;gap:10px;align-items:center"><span style="width:8px;height:8px;border-radius:99px;background:#E7B95A"></span>لا خصم من الراتب إلا بموافقتك الصريحة</li>
+      </ul>
+    </div>
+    <p style="margin:0;font-size:13px;line-height:1.7;color:#B9D6CD">نسخة تجريبية: البيانات وهمية ولا يوجد ربط فعلي مع الرواتب أو أي جهة حكومية.</p>
+  </section>
+  <section style="flex:1 1 460px;display:flex;align-items:center;justify-content:center;padding:40px 24px">
+    <div style="width:100%;max-width:460px;background:#fff;border:1px solid #DCE4E0;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h2 style="margin:0;font-size:26px">تسجيل الدخول</h2>
+        <p style="margin:0;color:#52605B;font-size:15px">أدخل رمز جهتك ورقم الموظف، وسيحدد النظام نوع حسابك وصلاحياتك تلقائيًا.</p>
+      </div>
+      <form style="display:flex;flex-direction:column;gap:16px" onSubmit="{{noop}}">
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">رمز الجهة
+            <input type="text" value="DEMO-GOV" onChange="{{noop}}" style="min-height:48px;border:1.5px solid #B9C6C0;border-radius:10px;padding:0 14px;background:#fff">
+          </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">رقم الموظف
+          <input type="text" value="100245" onChange="{{noop}}" style="min-height:48px;border:1.5px solid #B9C6C0;border-radius:10px;padding:0 14px;background:#fff;direction:ltr;text-align:right">
+        </label>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="pw" style="font-weight:600;font-size:15px">كلمة المرور</label>
+          <div style="display:flex;gap:8px">
+            <input id="pw" type="{{pwType}}" value="Demo#2026" onChange="{{noop}}" style="flex:1;min-width:0;min-height:48px;border:1.5px solid #B9C6C0;border-radius:10px;padding:0 14px;background:#fff;direction:ltr;text-align:right">
+            <button type="button" onClick="{{toggle}}" style="min-height:48px;min-width:72px;border:1.5px solid #B9C6C0;border-radius:10px;background:#fff;color:#0A4639;font:600 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer">{{pwLabel}}</button>
+          </div>
+          <a href="Settings.dc.html" style="font-size:14px;font-weight:600;align-self:flex-start">نسيت كلمة المرور؟</a>
+        </div>
+        <a class="b" href="Employee-Dashboard.dc.html">دخول</a>
+      </form>
+      <details style="border:1px solid #DCE4E0;border-radius:12px;padding:12px 16px;background:#F8FAF9">
+        <summary style="cursor:pointer;font-weight:600;font-size:14px;min-height:28px">حسابات تجريبية للعرض</summary>
+        <ul style="margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.7;color:#2C3B36;direction:ltr;text-align:right">
+          <li><strong>موظف:</strong> DEMO-GOV / 100245 / Demo#2026</li>
+          <li><strong>مدير جهة:</strong> DEMO-GOV / 100001 / Demo#2026</li>
+          <li><strong>مقدم خدمة:</strong> DEMO-PRV / afaq.provider / Demo#2026</li>
+          <li><strong>مدير المنصة:</strong> DEMO-PLT / platform.admin / Demo#2026</li>
+        </ul>
+      </details>
+      <div style="border-top:1px solid #DCE4E0;padding-top:16px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#52605B;line-height:1.7">
+        <span>حالة الخطأ: «رقم الموظف أو كلمة المرور غير صحيحة، تحقق وحاول مرة أخرى».</span>
+        <span>حساب الموظف يُفتح من جهته برقم الموظف نفسه المرتبط بالراتب، وعند أول دخول يُطلب تغيير كلمة المرور المؤقتة.</span>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  state = { show: false };
+  renderVals() {
+    return {
+      pwType: this.state.show ? 'text' : 'password',
+      pwLabel: this.state.show ? 'إخفاء' : 'إظهار',
+      toggle: () => this.setState({ show: !this.state.show }),
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+</script>
+</body>
+</html>
